@@ -1,0 +1,30 @@
+Basketball Highlight Editor model integration
+
+Source checkpoint: BHE models/bball_model.pt
+SHA-256: 40f3e596652a427ba290b3f72384e49aed12caf1a8ae41beaef4a8fffcf09fa3
+Git blob: 93a349aad92f46ec9fd7b5e0f8699f8bea02cfea
+Upstream source: https://github.com/josephattalla/Basketball-Shot-Detection
+Fork source: https://github.com/yananzhi/basketball-highlight-editor
+Class names: 0=ball, 1=hoop
+Checkpoint metadata: YOLOv8n, 640x640, Ultralytics 8.1.46
+Upstream dataset configuration path: /kaggle/working/basketballhoop-5/data.yaml
+Training data and annotations are not included.
+
+Runtime export:
+- Converted from the unchanged checkpoint with Ultralytics 8.1.46.
+- Reproducible export entry point: scripts/export_yolov8n_model.py.
+- Static input: [1, 3, 640, 640]
+- Raw output: [1, 6, 8400]
+- ONNX opset: 12
+- Exported weights SHA-256: 6eab5b8694faaa97b36ec113b76b60700d7984439183be277e67660519edab1
+
+The final HoopCut application bundles only the exported ONNX file together
+with this provenance notice and the license text; it does not bundle PyTorch
+or Ultralytics (Ultralytics is used only to export the ONNX model).
+
+The checkpoint metadata identifies its model license as AGPL-3.0.
+See https://github.com/ultralytics/ultralytics/blob/v8.1.46/LICENSE and
+https://www.ultralytics.com/license before redistributing or publishing an app
+that bundles these weights. The upstream project code lists an MIT license;
+that does not override the checkpoint's own metadata or establish the training
+data's separate redistribution rights.

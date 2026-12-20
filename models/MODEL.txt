@@ -1,0 +1,8 @@
+Basketball RF-DETR-M 640, ortizeg, 2026. Unmodified ONNX model; Apache-2.0. See LICENSE-2.0.txt.
+https://huggingface.co/ortizeg/basketball-rf-detr-m-640
+https://github.com/ortizeg/object-detection-eval/blob/main/registry/rfdetr_m_640.yaml
+SHA-256 708789b50c42b5265cced64276a8beb1b7f294d324f954d359fd8a2d01f5a939
+Training data credit (data not distributed): ego-playground/basketball-player-detection-3, CC BY 4.0.
+https://universe.roboflow.com/ego-playground/basketball-player-detection-3-ycjdo-lacpg
+https://creativecommons.org/licenses/by/4.0/
+The event score combines detections and trajectory rules. It is not a calibrated probability.

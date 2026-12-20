@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local samples, logs and validation artifacts
+.dev/
+
+# Local-only internal docs, evaluation data, reports and design output
+docs/
+benchmark/
+reports/
+output/
+
+# Build / packaging outputs
+build/
+dist/
+*.spec
+
+# Android build outputs and local config
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+
+# Model weights stay local (see models/YOLOv8n-BHE.txt)
+models/*.onnx
+models/*.pt

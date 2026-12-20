@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.hoopcut.local'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'app.hoopcut.local'
+        minSdk 29
+        targetSdk 35
+        versionCode 10
+        versionName '1.0.0'
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64'
+        }
+    }
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "篮刻-Android-v${variant.versionName}.apk"
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/model-assets'))
+    androidResources { noCompress += ['onnx'] }
+    packaging {
+        jniLibs { useLegacyPackaging = false }
+        resources {
+            merges += ['META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+}
+
+tasks.register('stageBasketballModel', Sync) {
+    def modelDir = rootProject.layout.projectDirectory.dir('../models')
+    def repoRoot = rootProject.layout.projectDirectory.dir('..')
+    from(modelDir) { include 'yolov8n_ball_hoop.onnx', 'YOLOv8n-BHE.txt', 'LICENSE-YOLOv8-AGPL-3.0.txt' }
+    from(repoRoot) { include 'LICENSE', 'THIRD_PARTY_NOTICES.md' }
+    from(repoRoot.dir('licenses')) { into('licenses') }
+    into(layout.buildDirectory.dir('generated/model-assets'))
+    doFirst {
+        if (!modelDir.file('yolov8n_ball_hoop.onnx').asFile.isFile())
+            throw new GradleException('Missing basketball model at ../models/yolov8n_ball_hoop.onnx')
+    }
+}
+tasks.named('preBuild').configure { dependsOn(tasks.named('stageBasketballModel')) }
+
+dependencies {
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.24.3'
+    implementation 'androidx.media3:media3-transformer:1.9.0'
+    implementation 'androidx.media3:media3-exoplayer:1.9.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}
